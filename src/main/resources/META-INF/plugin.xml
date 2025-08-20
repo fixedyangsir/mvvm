@@ -1,7 +1,7 @@
 <!-- Plugin Configuration File. Read more: https://plugins.jetbrains.com/docs/intellij/plugin-configuration-file.html -->
 <idea-plugin>
     <id>com.fixed.yang</id>
-    <name>Ux-MVI-Template</name>
+    <name>Ux-Template</name>
     <vendor>fixedyangsir</vendor>
 
     <depends>org.jetbrains.android</depends>
