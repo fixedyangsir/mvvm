@@ -1,7 +1,9 @@
 package com.github.fixedyangsir.mvp.src.app_package
 
+import com.github.fixedyangsir.mvp.TemplateType
+
 fun mvpActivityKt(
-    isActivity: Boolean,
+    type: TemplateType,
     applicationPackage: String?,
     activityClass: String,
     layoutName: String,
@@ -11,23 +13,40 @@ fun mvpActivityKt(
     sb.append(
         """
 package ${packageName}
-import android.os.Bundle
+import android.os.Bundle 
+import com.uxin.base.baseclass.IUI
 """
     )
-    if (isActivity){
-        sb.append("import com.uxin.base.baseclass.mvp.BaseMVPActivity")
-        sb.append("import android.content.Context")
-    }else{
-        sb.append("import com.uxin.base.baseclass.mvp.BaseMVPFragment")
-        sb.append("import androidx.fragment.app.FragmentManager")
-        sb.append("import android.view.LayoutInflater")
-        sb.append("import android.view.View")
-        sb.append("import android.view.ViewGroup")
+    var isActivity = true
+    val typeName= when (type) {
+        TemplateType.BaseMVPActivity -> {
+            isActivity = true
+            sb.append("import com.uxin.base.baseclass.mvp.BaseMVPActivity\n")
+            sb.append("import android.content.Context\n")
+            "Activity"
+        }
+
+        TemplateType.BaseMVPFragment -> {
+            isActivity = false
+            sb.append("import com.uxin.base.baseclass.mvp.BaseMVPFragment\n")
+            sb.append("import androidx.fragment.app.FragmentManager\n")
+            sb.append("import android.view.LayoutInflater\n")
+            sb.append("import android.view.View\n")
+            sb.append("import android.view.ViewGroup\n")
+            "Fragment"
+        }
+
+        TemplateType.BaseMVPDialogFragment ->{
+            isActivity = false
+            sb.append("import com.uxin.base.baseclass.mvp.BaseMVPDialogFragment\n")
+            sb.append("import androidx.fragment.app.FragmentManager\n")
+            sb.append("import android.view.LayoutInflater\n")
+            sb.append("import android.view.View\n")
+            sb.append("import android.view.ViewGroup\n")
+            "DialogFragment"
+        }
+
     }
-
-    val typeName = if (isActivity) "Activity" else "Fragment"
-
-
 
 
     sb.append("class ${activityClass}${typeName} : BaseMVP${typeName}<${activityClass}Presenter>(), ${activityClass}UI {")
@@ -56,7 +75,7 @@ import android.os.Bundle
             companion object {
                  private const val TAG = "${activityClass}${typeName}"
                  fun show(manager: FragmentManager) {
-                     val fragment = ${activityClass}Fragment()
+                     val fragment = ${activityClass}${typeName}()
                      val ft = manager.beginTransaction()
                      manager.findFragmentByTag(TAG)?.let {
                          ft.remove(it)

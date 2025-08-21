@@ -15,7 +15,7 @@ fun RecipeExecutor.mvpActivityRecipe(
     activityClass: String,
     layoutName: String,
     packageName: String,
-    isActivity: Boolean
+    type: TemplateType
 ) {
     val (projectData, srcOut, resOut) = moduleData
     val ktOrJavaExt = "kt"
@@ -32,29 +32,30 @@ fun RecipeExecutor.mvpActivityRecipe(
 //    )
 
     val mviActivity = mvpActivityKt(
-        isActivity,
+        type,
         projectData.applicationPackage,
         activityClass,
         layoutName,
         packageName
     )
-    // 保存Activity
-    if (isActivity) {
 
-        /* generateManifest(
-             moduleData = moduleData,
-             activityClass = "${activityClass}Activity",
-             packageName = packageName,
-             isLauncher = false,
-             hasNoActionBar = false,
-             generateActivityTitle = false,
-             )*/
+    when (type) {
+        TemplateType.BaseMVPActivity -> {
+            // 保存Activity
+            save(mviActivity, srcOut.resolve("${activityClass}Activity.${ktOrJavaExt}"))
+        }
 
+        TemplateType.BaseMVPFragment -> {
+            // 保存Fragment
+            save(mviActivity, srcOut.resolve("${activityClass}Fragment.${ktOrJavaExt}"))
+        }
 
-        save(mviActivity, srcOut.resolve("${activityClass}Activity.${ktOrJavaExt}"))
-    } else {
-        save(mviActivity, srcOut.resolve("${activityClass}Fragment.${ktOrJavaExt}"))
+        TemplateType.BaseMVPDialogFragment -> {
+            // 保存DialogFragment
+            save(mviActivity, srcOut.resolve("${activityClass}DialogFragment.${ktOrJavaExt}"))
+        }
     }
+
     // 保存xml
     save(mvpActivityXml(), resOut.resolve("layout/${layoutName}.xml"))
     // 保存Presenter
