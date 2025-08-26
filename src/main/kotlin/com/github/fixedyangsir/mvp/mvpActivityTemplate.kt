@@ -17,7 +17,6 @@ import com.android.tools.idea.wizard.template.stringParameter
 import com.android.tools.idea.wizard.template.template
 import com.github.fixedyangsir.mvvm.activity.defaultPackageNameParameter
 import java.io.File
-import com.android.tools.idea.wizard.template.AssetNameConverter.Type
 
 val mvpActivityTemplate
     get() = template {
@@ -35,9 +34,9 @@ val mvpActivityTemplate
         )
         //选择是生成activity/fragment/Dialog
 
-        val type = enumParameter<TemplateType> {
+        val type = enumParameter<MvpTemplateType> {
             name = "模板类型"
-            default = TemplateType.BaseMVPActivity
+            default = MvpTemplateType.BaseMVPActivity
             help = "选择模板类型"
         }
 
@@ -57,8 +56,8 @@ val mvpActivityTemplate
             suggest = {
 
                 when (type.value) {
-                    TemplateType.BaseMVPActivity -> "${activityToLayout(activityClass.value)}"
-                    TemplateType.BaseMVPFragment -> "${fragmentToLayout(activityClass.value)}"
+                    MvpTemplateType.BaseMVPActivity -> "${activityToLayout(activityClass.value)}"
+                    MvpTemplateType.BaseMVPFragment -> "${fragmentToLayout(activityClass.value)}"
                     else -> "${dialogToLayout(type.value,activityClass.value)}"
 
                 }
@@ -93,7 +92,7 @@ val mvpActivityTemplate
         }
     }
 
-fun dialogToLayout(type: TemplateType, dialogName: String): String =
+fun dialogToLayout(type: MvpTemplateType, dialogName: String): String =
     if (dialogName.isNotEmpty()) {
         MyAssetNameConverter( dialogName)
             .overrideLayoutPrefix("dialog")

@@ -2,20 +2,18 @@ package com.github.fixedyangsir.mvp
 
 import com.android.tools.idea.wizard.template.ModuleTemplateData
 import com.android.tools.idea.wizard.template.RecipeExecutor
-import com.github.fixedyangsir.adapter.myAdapterTemplate
 import com.github.fixedyangsir.mvp.res.layout.mvpActivityXml
 import com.github.fixedyangsir.mvp.src.app_package.mvpActivityKt
 import com.github.fixedyangsir.mvp.src.app_package.mvpIUI
 import com.github.fixedyangsir.mvp.src.app_package.mvpPresenter
 import com.github.fixedyangsir.temp.listeners.MyProjectManagerListener
-import com.intellij.openapi.vfs.VfsUtil
 
 fun RecipeExecutor.mvpActivityRecipe(
     moduleData: ModuleTemplateData,
     activityClass: String,
     layoutName: String,
     packageName: String,
-    type: TemplateType
+    type: MvpTemplateType
 ) {
     val (projectData, srcOut, resOut) = moduleData
     val ktOrJavaExt = "kt"
@@ -29,7 +27,7 @@ fun RecipeExecutor.mvpActivityRecipe(
     )
 
     when (type) {
-        TemplateType.BaseMVPActivity -> {
+        MvpTemplateType.BaseMVPActivity -> {
             //  val manifest = com.android.tools.idea.npw.module.recipes.generateManifest(packageName)
 
 
@@ -60,12 +58,12 @@ fun RecipeExecutor.mvpActivityRecipe(
             save(mviActivity, srcOut.resolve("${activityClass}Activity.${ktOrJavaExt}"))
         }
 
-        TemplateType.BaseMVPFragment -> {
+        MvpTemplateType.BaseMVPFragment -> {
             // 保存Fragment
             save(mviActivity, srcOut.resolve("${activityClass}Fragment.${ktOrJavaExt}"))
         }
 
-        TemplateType.BaseMVPDialogFragment -> {
+        MvpTemplateType.BaseMVPDialogFragment -> {
             // 保存DialogFragment
             save(mviActivity, srcOut.resolve("${activityClass}DialogFragment.${ktOrJavaExt}"))
         }

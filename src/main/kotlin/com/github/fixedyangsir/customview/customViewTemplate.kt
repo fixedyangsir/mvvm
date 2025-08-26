@@ -10,18 +10,14 @@ import com.android.tools.idea.wizard.template.PackageNameWidget
 import com.android.tools.idea.wizard.template.TemplateData
 import com.android.tools.idea.wizard.template.TextFieldWidget
 import com.android.tools.idea.wizard.template.WizardUiContext
-import com.android.tools.idea.wizard.template.activityToLayout
 import com.android.tools.idea.wizard.template.booleanParameter
 import com.android.tools.idea.wizard.template.enumParameter
-import com.android.tools.idea.wizard.template.fragmentToLayout
 import com.android.tools.idea.wizard.template.impl.activities.common.MIN_API
 import com.android.tools.idea.wizard.template.stringParameter
 import com.android.tools.idea.wizard.template.template
+import com.github.fixedyangsir.mvp.MyAssetNameConverter
 import com.github.fixedyangsir.mvvm.activity.defaultPackageNameParameter
 import java.io.File
-import com.github.fixedyangsir.mvp.MyAssetNameConverter
-import com.github.fixedyangsir.mvp.TemplateType
-import com.github.fixedyangsir.mvp.mvpActivityRecipe
 
 val myCustomTemplate
     get() = template {

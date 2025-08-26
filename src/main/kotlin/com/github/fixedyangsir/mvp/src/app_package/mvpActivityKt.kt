@@ -1,10 +1,10 @@
 package com.github.fixedyangsir.mvp.src.app_package
 
-import com.github.fixedyangsir.mvp.TemplateType
+import com.github.fixedyangsir.mvp.MvpTemplateType
 import com.github.fixedyangsir.temp.listeners.MyProjectManagerListener
 
 fun mvpActivityKt(
-    type: TemplateType,
+    type: MvpTemplateType,
     applicationPackage: String?,
     activityClass: String,
     layoutName: String,
@@ -20,7 +20,7 @@ import com.uxin.base.baseclass.IUI
     )
     var isActivity = true
     val typeName= when (type) {
-        TemplateType.BaseMVPActivity -> {
+        MvpTemplateType.BaseMVPActivity -> {
             isActivity = true
             sb.append("import com.uxin.base.baseclass.mvp.BaseMVPActivity\n")
             sb.append("import android.content.Context\n")
@@ -29,7 +29,7 @@ import com.uxin.base.baseclass.IUI
             "Activity"
         }
 
-        TemplateType.BaseMVPFragment -> {
+        MvpTemplateType.BaseMVPFragment -> {
             isActivity = false
             sb.append("import com.uxin.base.baseclass.mvp.BaseMVPFragment\n")
             sb.append("import androidx.fragment.app.FragmentManager\n")
@@ -39,7 +39,7 @@ import com.uxin.base.baseclass.IUI
             "Fragment"
         }
 
-        TemplateType.BaseMVPDialogFragment ->{
+        MvpTemplateType.BaseMVPDialogFragment ->{
             isActivity = false
             sb.append("import com.uxin.base.baseclass.mvp.BaseMVPDialogFragment\n")
             sb.append("import androidx.fragment.app.FragmentManager\n")

@@ -3,29 +3,28 @@ package com.github.fixedyangsir.mvi
 import com.android.tools.idea.wizard.template.*
 import com.android.tools.idea.wizard.template.impl.activities.common.MIN_API
 import com.github.fixedyangsir.mvi.mviActivityRecipe
+import com.github.fixedyangsir.mvp.MvpTemplateType
 import com.github.fixedyangsir.mvvm.activity.defaultPackageNameParameter
 import java.io.File
 
 val mviActivityTemplate
     get() = template {
         name = "AA-UX-MVI 一键生成框架"
-        description = "适用于MVI框架的Activity或fragment"
+        description = "快速构建MVI框架的模板页面"
         minApi = MIN_API
 
         category = Category.Other
         formFactor = FormFactor.Mobile
         screens = listOf(WizardUiContext.ActivityGallery, WizardUiContext.MenuEntry, WizardUiContext.NewProject, WizardUiContext.NewModule)
 
-        var isActivity = booleanParameter {
-            name = "是否是activity(否则创建Fragment)"
-            default = true
-            help = "勾选为activity，不勾选为fragment"
-//            constraints = listOf(Constraint.LAYOUT, Constraint.UNIQUE, Constraint.NONEMPTY)
-//            suggest = { "${activityToLayout(activityClass.value.toLowerCase())}" }
+        val type = enumParameter<MviTemplateType> {
+            name = "模板类型"
+            default = MviTemplateType.BaseMVIActivity
+            help = "选择模板类型"
         }
 
         val activityClass = stringParameter {
-            name = "类名"
+            name = "类名(不用填写后缀)"
             default = "Main"
             help = "只输入名字，不要包含Activity和fragment"
             constraints = listOf(Constraint.NONEMPTY)
@@ -37,7 +36,7 @@ val mviActivityTemplate
             help = "请输入布局的名字"
             constraints = listOf(Constraint.LAYOUT, Constraint.UNIQUE, Constraint.NONEMPTY)
             suggest = {
-                if (isActivity.value) {
+                if (type.value == MviTemplateType.BaseMVIActivity) {
                     "${activityToLayout(activityClass.value)}"
                 } else {
                     "${fragmentToLayout(activityClass.value)}"
@@ -57,7 +56,7 @@ val mviActivityTemplate
         }
         thumb { File("template_empty_activity.png") }
         widgets(
-                CheckBoxWidget((isActivity)),
+            EnumWidget(type),
                 TextFieldWidget(activityClass),
                 TextFieldWidget(layoutName),
                 PackageNameWidget(packageName)
@@ -72,7 +71,7 @@ val mviActivityTemplate
                     layoutName.value,
                     packageName.value,
                     useDataBinding.value,
-                    isActivity.value)
+                    type.value == MviTemplateType.BaseMVIActivity)
         }
     }
 

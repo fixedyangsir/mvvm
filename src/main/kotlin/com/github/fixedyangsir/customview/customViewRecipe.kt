@@ -4,8 +4,6 @@ import com.android.tools.idea.wizard.template.ModuleTemplateData
 import com.android.tools.idea.wizard.template.RecipeExecutor
 import com.github.fixedyangsir.customview.layout.customViewXml
 import com.github.fixedyangsir.customview.src.customView
-import com.github.fixedyangsir.mvp.TemplateType
-import com.github.fixedyangsir.mvp.res.layout.mvpActivityXml
 
 fun RecipeExecutor.customViewRecipe(
     moduleData: ModuleTemplateData,

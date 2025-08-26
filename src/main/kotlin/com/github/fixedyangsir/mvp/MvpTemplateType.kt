@@ -1,6 +1,6 @@
 package com.github.fixedyangsir.mvp
 
-enum class TemplateType {
+enum class MvpTemplateType {
     BaseMVPActivity,
     BaseMVPFragment,
     BaseMVPDialogFragment

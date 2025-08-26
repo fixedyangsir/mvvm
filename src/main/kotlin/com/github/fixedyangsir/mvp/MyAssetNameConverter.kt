@@ -1,9 +1,6 @@
 package com.github.fixedyangsir.mvp
 
-import com.android.sdklib.SdkVersionInfo.underlinesToCamelCase
-import com.android.tools.idea.wizard.template.AssetNameConverter
 import com.android.tools.idea.wizard.template.camelCaseToUnderlines
-import com.android.tools.idea.wizard.template.extractClassName
 
 
 import com.google.common.annotations.VisibleForTesting
@@ -129,7 +126,7 @@ class MyAssetNameConverter(private val name: String) {
     /**
      * Takes the existing value, and converts it to the requested type.
      */
-    fun getValue(type: TemplateType): String {
+    fun getValue(type: MvpTemplateType): String {
         val className = this.toClassName()
         val layoutPrefix = layoutPrefixWithTrailingUnderscore
         val layoutName = camelCaseToUnderlines(className)
