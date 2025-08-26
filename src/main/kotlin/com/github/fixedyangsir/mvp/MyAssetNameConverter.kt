@@ -17,6 +17,10 @@ private const val FRAGMENT_NAME_SUFFIX = "Fragment"
 
 private const val DIALOG_NAME_SUFFIX = "Dialog"
 
+private const val VIEW_NAME_SUFFIX = "view"
+
+private const val ITEM_NAME_SUFFIX = "item"
+
 /** Prefix added to default layout names. Can be overridden via [.overrideLayoutPrefix] */
 private const val DEFAULT_LAYOUT_NAME_PREFIX = "activity"
 
@@ -33,6 +37,9 @@ private val ACTIVITY_NAME_PATTERN = Regex("^(.*)$ACTIVITY_NAME_SUFFIX(\\d*)$").t
 private val FRAGMENT_NAME_PATTERN = Regex("^(.*)$FRAGMENT_NAME_SUFFIX(\\d*)$").toPattern()
 
 private val DIALOG_NAME_PATTERN = Regex("^(.*)$DIALOG_NAME_SUFFIX(\\d*)$").toPattern()
+private val VIEW_NAME_PATTERN = Regex("^(.*)$VIEW_NAME_SUFFIX(\\d*)$").toPattern()
+
+private val ITEM_NAME_PATTERN = Regex("^(.*)$ITEM_NAME_SUFFIX(\\d*)$").toPattern()
 
 /** Common Android system endings which we strip from class names */
 @VisibleForTesting
@@ -96,7 +103,7 @@ private fun stripDialogSuffix(dialogName: String): String =
  * Allows a one to one mapping suggestion between different types of Android asset names, like for example mapping the name of an
  * Activity to its layout. e.g. an Activity with name "ActivityMain" may have a suggested layout name of "activity_main_layout"
  */
-class MyAssetNameConverter(private val type: TemplateType, private val name: String) {
+class MyAssetNameConverter(private val name: String) {
     private var layoutPrefixOverride: String? = null
     private val layoutPrefixWithTrailingUnderscore: String
         get() = (if (layoutPrefixOverride == null) DEFAULT_LAYOUT_NAME_PREFIX else layoutPrefixOverride) + "_"
@@ -124,14 +131,24 @@ class MyAssetNameConverter(private val type: TemplateType, private val name: Str
      */
     fun getValue(type: TemplateType): String {
         val className = this.toClassName()
-        println("className = $className")
         val layoutPrefix = layoutPrefixWithTrailingUnderscore
-        println("layoutPrefix = $layoutPrefix")
         val layoutName = camelCaseToUnderlines(className)
-        println("layoutName = $layoutName")
         // We are going to add layoutNamePrefix to the result, so make sure we don't have that string already.
-       return layoutPrefix + layoutName.replaceFirst(layoutPrefix, "", false)
+        return layoutPrefix + layoutName.replaceFirst(layoutPrefix, "", false)
+    }
 
-
+    fun getViewName(): String {
+        val className = stripSuffix(name, VIEW_NAME_SUFFIX, VIEW_NAME_PATTERN)
+        val layoutPrefix = layoutPrefixWithTrailingUnderscore
+        val layoutName = camelCaseToUnderlines(className)
+        // We are going to add layoutNamePrefix to the result, so make sure we don't have that string already.
+        return layoutPrefix + layoutName.replaceFirst(layoutPrefix, "", false)
+    }
+    fun getItemName(): String {
+        val className = stripSuffix(name, ITEM_NAME_SUFFIX, ITEM_NAME_PATTERN)
+        val layoutPrefix = layoutPrefixWithTrailingUnderscore
+        val layoutName = camelCaseToUnderlines(className)
+        // We are going to add layoutNamePrefix to the result, so make sure we don't have that string already.
+        return layoutPrefix + layoutName.replaceFirst(layoutPrefix, "", false)
     }
 }

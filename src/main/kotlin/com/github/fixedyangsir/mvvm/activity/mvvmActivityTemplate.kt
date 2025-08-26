@@ -77,8 +77,7 @@ val mvvmActivityTemplate
 val defaultPackageNameParameter
     get() = stringParameter {
         name = "Package name"
-        visible = { !isNewModule }
         default = "com.ux"
-        constraints = listOf(Constraint.PACKAGE)
+        constraints = listOf(Constraint.PACKAGE,Constraint.SOURCE_SET_FOLDER)
         suggest = { packageName }
     }

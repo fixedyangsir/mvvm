@@ -2,13 +2,13 @@ package com.github.fixedyangsir.mvp
 
 import com.android.tools.idea.wizard.template.ModuleTemplateData
 import com.android.tools.idea.wizard.template.RecipeExecutor
-import com.github.fixedyangsir.mvi.res.layout.mviActivityXml
-import com.github.fixedyangsir.mvi.src.app_package.mviActivityKt
-import com.github.fixedyangsir.mvi.src.app_package.mviViewModel
+import com.github.fixedyangsir.adapter.myAdapterTemplate
 import com.github.fixedyangsir.mvp.res.layout.mvpActivityXml
 import com.github.fixedyangsir.mvp.src.app_package.mvpActivityKt
 import com.github.fixedyangsir.mvp.src.app_package.mvpIUI
 import com.github.fixedyangsir.mvp.src.app_package.mvpPresenter
+import com.github.fixedyangsir.temp.listeners.MyProjectManagerListener
+import com.intellij.openapi.vfs.VfsUtil
 
 fun RecipeExecutor.mvpActivityRecipe(
     moduleData: ModuleTemplateData,
@@ -19,17 +19,6 @@ fun RecipeExecutor.mvpActivityRecipe(
 ) {
     val (projectData, srcOut, resOut) = moduleData
     val ktOrJavaExt = "kt"
-//    generateManifest(
-//            moduleData = moduleData,
-//            activityClass = "${activityClass}Activity",
-//            activityTitle = activityClass,
-//            packageName = packageName,
-//            isLauncher = false,
-//            hasNoActionBar = false,
-//            generateActivityTitle = true,
-//            requireTheme = false,
-//            useMaterial2 = false
-//    )
 
     val mviActivity = mvpActivityKt(
         type,
@@ -41,6 +30,32 @@ fun RecipeExecutor.mvpActivityRecipe(
 
     when (type) {
         TemplateType.BaseMVPActivity -> {
+            //  val manifest = com.android.tools.idea.npw.module.recipes.generateManifest(packageName)
+
+
+//            //  val manifest = androidManifestXml(activityClass, packageName,"",false,false,false,"")
+//            val manifest =
+//                """
+//                 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
+//
+//                   <application>
+//                   <activity android:name="${packageName}.${activityClass}Activity"
+//                             android:screenOrientation="portrait"
+//                             android:theme="@style/AppTheme"
+//                             />
+//
+//                  </application>
+//
+//               </manifest>
+//
+//                 """
+//
+//            println(manifest)
+//            mergeXml(manifest, moduleData.manifestDir.resolve("AndroidManifest.xml"))
+            //开一个线程写
+            MyProjectManagerListener.savaManifest(moduleData,packageName,activityClass)
+
+
             // 保存Activity
             save(mviActivity, srcOut.resolve("${activityClass}Activity.${ktOrJavaExt}"))
         }

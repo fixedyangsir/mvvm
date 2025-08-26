@@ -1,19 +1,32 @@
 package com.github.fixedyangsir.mvi.src.app_package
 
+import com.android.tools.r8.internal.ab
+import com.github.fixedyangsir.temp.listeners.MyProjectManagerListener
+import org.jetbrains.kotlin.psi.psiUtil.MESSAGE_FOR_YIELD_BEFORE_LAMBDA
+
 fun mviViewModel(
-        packageName:String,
-        activityClass:String
-)="""
+    packageName: String,
+    activityClass: String
+): String {
+    val sb = StringBuffer()
+    sb.append(
+        """
 package ${packageName}.viewmodel
 import com.uxin.base.baseclass.mvi.BaseMVIViewModel
 import com.uxin.base.baseclass.mvi.IIntent
 import com.uxin.base.baseclass.mvi.extension.containers
 import com.uxin.base.baseclass.mvi.internal.Container
 import com.uxin.base.baseclass.mvi.internal.IUIEvent
-import com.uxin.base.baseclass.mvi.internal.IUIState
+import com.uxin.base.baseclass.mvi.internal.IUIState    
+        """
+    )
+
+    sb.append(MyProjectManagerListener.getDocComment())
+    sb.append("class ${activityClass}ViewModel : BaseMVIViewModel() {")
+    sb.append(
+        """
 
 
-class ${activityClass}ViewModel : BaseMVIViewModel() {
    
     private val _container by containers<${activityClass}UIState>(${activityClass}UIState(null))
 
@@ -49,3 +62,7 @@ sealed class ${activityClass}Intent() : IIntent {
 
 
 """
+    )
+
+    return sb.toString()
+}

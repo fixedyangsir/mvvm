@@ -1,5 +1,7 @@
 package com.github.fixedyangsir.mvi.src.app_package
 
+import com.github.fixedyangsir.temp.listeners.MyProjectManagerListener
+
 fun mviActivityKt(
     isActivity: Boolean,
     applicationPackage: String?,
@@ -23,6 +25,7 @@ package ${packageName}
     }
     sb.append("import ${packageName}.viewmodel.${activityClass}ViewModel\n")
     sb.append("import ${applicationPackage}.databinding.${typeName}${activityClass}Binding\n")
+    sb.append(MyProjectManagerListener.getDocComment())
     sb.append("class ${activityClass}${typeName} : BaseMVI${typeName}<${typeName}${activityClass}Binding>(){")
 
     if (isActivity){

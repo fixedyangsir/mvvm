@@ -65,6 +65,7 @@ val mviActivityTemplate
         )
 //        thumb { File("logo.png") }
         recipe = { data: TemplateData ->
+
             mviActivityRecipe(
                     data as ModuleTemplateData,
                     activityClass.value,

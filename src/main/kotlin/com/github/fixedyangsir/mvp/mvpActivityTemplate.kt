@@ -1,6 +1,5 @@
 package com.github.fixedyangsir.mvp
 
-import com.android.tools.idea.wizard.template.AssetNameConverter
 import com.android.tools.idea.wizard.template.Category
 import com.android.tools.idea.wizard.template.Constraint
 import com.android.tools.idea.wizard.template.EnumWidget
@@ -79,6 +78,8 @@ val mvpActivityTemplate
             PackageNameWidget(packageName)
 
         )
+        var hasExecuted = false
+        println("mvpActivityTemplate")
 //        thumb { File("logo.png") }
         recipe = { data: TemplateData ->
             mvpActivityRecipe(
@@ -88,12 +89,13 @@ val mvpActivityTemplate
                 packageName.value,
                 type.value
             )
+
         }
     }
 
 fun dialogToLayout(type: TemplateType, dialogName: String): String =
     if (dialogName.isNotEmpty()) {
-        MyAssetNameConverter(type, dialogName)
+        MyAssetNameConverter( dialogName)
             .overrideLayoutPrefix("dialog")
             .getValue(type)
     } else

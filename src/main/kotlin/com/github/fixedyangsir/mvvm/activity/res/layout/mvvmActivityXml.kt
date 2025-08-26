@@ -32,6 +32,6 @@ fun mvvmActivityXml(userDataBinding: Boolean) =
       
 
 
-    </androidx.constraintlayout.widget.ConstraintLayout>
+</androidx.constraintlayout.widget.ConstraintLayout>
 """
         }

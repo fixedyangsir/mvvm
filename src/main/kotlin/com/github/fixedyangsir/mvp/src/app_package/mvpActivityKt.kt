@@ -1,6 +1,7 @@
 package com.github.fixedyangsir.mvp.src.app_package
 
 import com.github.fixedyangsir.mvp.TemplateType
+import com.github.fixedyangsir.temp.listeners.MyProjectManagerListener
 
 fun mvpActivityKt(
     type: TemplateType,
@@ -23,6 +24,8 @@ import com.uxin.base.baseclass.IUI
             isActivity = true
             sb.append("import com.uxin.base.baseclass.mvp.BaseMVPActivity\n")
             sb.append("import android.content.Context\n")
+            sb.append("import android.content.Intent\n")
+
             "Activity"
         }
 
@@ -48,7 +51,7 @@ import com.uxin.base.baseclass.IUI
 
     }
 
-
+    sb.append(MyProjectManagerListener.getDocComment())
     sb.append("class ${activityClass}${typeName} : BaseMVP${typeName}<${activityClass}Presenter>(), ${activityClass}UI {")
 
     if (isActivity) {
