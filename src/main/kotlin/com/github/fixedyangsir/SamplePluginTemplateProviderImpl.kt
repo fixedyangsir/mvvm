@@ -17,7 +17,6 @@ import org.jetbrains.plugins.groovy.lang.psi.impl.signatures.curry
 class SamplePluginTemplateProviderImpl: WizardTemplateProvider() {
     override fun getTemplates(): List<Template> = listOf(
         mviActivityTemplate,
-        mvpActivityTemplate,
         myCustomTemplate,
         myAdapterTemplate
     )

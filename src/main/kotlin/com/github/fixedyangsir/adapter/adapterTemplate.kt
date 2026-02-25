@@ -65,11 +65,11 @@ val myAdapterTemplate
 
         }
 
-        val useViewBinding = booleanParameter {
-            name = "是否使用ViewBinding"
-            default = false
-            help = "ture使用ViewBinding"
-        }
+//        val useViewBinding = booleanParameter {
+//            name = "是否使用ViewBinding"
+//            default = false
+//            help = "ture使用ViewBinding"
+//        }
         val packageName = defaultPackageNameParameter
 
 
@@ -80,7 +80,7 @@ val myAdapterTemplate
             TextFieldWidget(dataClass),
             TextFieldWidget(adapterName),
             TextFieldWidget(layoutName),
-            CheckBoxWidget(useViewBinding),
+        //    CheckBoxWidget(useViewBinding),
             PackageNameWidget(packageName)
 
         )
@@ -92,7 +92,6 @@ val myAdapterTemplate
                 adapterName.value,
                 layoutName.value,
                 packageName.value,
-                useViewBinding.value
             )
 
         }

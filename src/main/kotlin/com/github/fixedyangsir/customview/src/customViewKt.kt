@@ -9,8 +9,7 @@ fun customView(
     applicationPackage: String?,
     activityClass: String,
     layoutName: String,
-    packageName: String,
-    useViewBinding: Boolean
+    packageName: String
 ): String {
     val sb = StringBuffer()
     sb.append(
@@ -37,17 +36,13 @@ import android.util.AttributeSet
         }
     }
 
-    if (useViewBinding){
-        sb.append("import android.view.LayoutInflater\n")
-    }
+    sb.append("import android.view.LayoutInflater\n")
     sb.append(MyProjectManagerListener.getDocComment())
     sb.append(
         "class ${activityClass}View  @JvmOverloads constructor(\n" + "    context: Context, attrs: AttributeSet? = null\n" + ") : ${type.name}(context, attrs) {"
     )
-
-    if (useViewBinding) {
-        sb.append(
-            """
+    sb.append(
+        """
             private var binding: ${layoutToViewBindName(layoutName)}? = null
 
             init {
@@ -60,31 +55,7 @@ import android.util.AttributeSet
             }    
             
             """
-        )
-
-    } else {
-        sb.append(
-            """
-            
-            init {
-                inflate(context, R.layout.$layoutName, this)
-                initView()
-            }
-            
-            private fun initView() {
-                
-            }
-            
-        """
-        )
-    }
-
-
-
-
-
-
-
+    )
     sb.append("}")
     return sb.toString()
 }

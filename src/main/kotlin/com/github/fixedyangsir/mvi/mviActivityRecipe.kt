@@ -13,7 +13,6 @@ fun RecipeExecutor.mviActivityRecipe(
     activityClass: String,
     layoutName: String,
     packageName: String,
-    userDataBinding: Boolean,
     isActivity: Boolean
 ) {
     val (projectData, srcOut, resOut) = moduleData
@@ -59,7 +58,7 @@ fun RecipeExecutor.mviActivityRecipe(
         save(mviActivity, srcOut.resolve("${activityClass}Fragment.${ktOrJavaExt}"))
     }
     // 保存xml
-    save(mviActivityXml(userDataBinding), resOut.resolve("layout/${layoutName}.xml"))
+    save(mviActivityXml(), resOut.resolve("layout/${layoutName}.xml"))
     // 保存viewmodel
     save(
         mviViewModel(packageName, activityClass),

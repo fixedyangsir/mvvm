@@ -63,11 +63,11 @@ val myCustomTemplate
 
         }
 
-        val useViewBinding = booleanParameter {
-            name = "是否使用ViewBinding"
-            default = false
-            help = "ture使用ViewBinding"
-        }
+//        val useViewBinding = booleanParameter {
+//            name = "是否使用ViewBinding"
+//            default = false
+//            help = "ture使用ViewBinding"
+//        }
         val packageName = defaultPackageNameParameter
 
 
@@ -77,7 +77,7 @@ val myCustomTemplate
             EnumWidget(type),
             TextFieldWidget(viewClass),
             TextFieldWidget(layoutName),
-            CheckBoxWidget(useViewBinding),
+     //       CheckBoxWidget(useViewBinding),
             PackageNameWidget(packageName)
 
         )
@@ -89,7 +89,6 @@ val myCustomTemplate
                 layoutName.value,
                 packageName.value,
                 type.value,
-                useViewBinding.value
             )
         }
     }

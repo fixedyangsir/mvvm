@@ -14,7 +14,6 @@ fun RecipeExecutor.adapterRecipe(
     activityClass: String,
     layoutName: String,
     packageName: String,
-    useViewBinding: Boolean
 ) {
     val (projectData, srcOut, resOut) = moduleData
     val ktOrJavaExt = "kt"
@@ -25,7 +24,7 @@ fun RecipeExecutor.adapterRecipe(
         activityClass,
         layoutName,
         packageName,
-        useViewBinding
+
     )
     save(view, srcOut.resolve("${activityClass}Adapter.${ktOrJavaExt}"))
     // 保存xml

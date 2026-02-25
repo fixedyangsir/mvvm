@@ -1,8 +1,6 @@
 package com.github.fixedyangsir.mvi.src.app_package
 
-import com.android.tools.r8.internal.ab
 import com.github.fixedyangsir.temp.listeners.MyProjectManagerListener
-import org.jetbrains.kotlin.psi.psiUtil.MESSAGE_FOR_YIELD_BEFORE_LAMBDA
 
 fun mviViewModel(
     packageName: String,
@@ -12,12 +10,12 @@ fun mviViewModel(
     sb.append(
         """
 package ${packageName}.viewmodel
-import com.uxin.base.baseclass.mvi.BaseMVIViewModel
-import com.uxin.base.baseclass.mvi.IIntent
-import com.uxin.base.baseclass.mvi.extension.containers
-import com.uxin.base.baseclass.mvi.internal.Container
-import com.uxin.base.baseclass.mvi.internal.IUIEvent
-import com.uxin.base.baseclass.mvi.internal.IUIState    
+import com.common.base.mvi.BaseMVIViewModel
+import com.common.base.mvi.internal.IIntent
+import com.common.base.mvi.mvi.extension.containers
+import com.common.base.mvi.mvi.internal.Container
+import com.common.base.mvi.mvi.internal.IUIEvent
+import com.common.base.mvi.mvi.internal.IUIState    
         """
     )
 

@@ -9,105 +9,48 @@ fun adapterKt(
     activityClass: String,
     layoutName: String,
     packageName: String,
-    useViewBinding: Boolean
+
 ): String {
     val sb = StringBuffer()
     sb.append(
         """
-package ${packageName}
-import android.view.LayoutInflater
+package $packageName
+import android.content.Context
 import android.view.ViewGroup
-import androidx.recyclerview.widget.RecyclerView
-import com.uxin.base.baseclass.mvp.BaseListRecyclerAdapter
-
-
 """
     )
 
     sb.append(MyProjectManagerListener.getDocComment())
+    sb.append("import com.chad.library.adapter4.BaseQuickAdapter")
+    sb.append("class ${activityClass}Adapter : BaseQuickAdapter<$dataClass, ${activityClass}Adapter.${activityClass}VH>() {")
     sb.append(
-        "class ${activityClass}Adapter : BaseListRecyclerAdapter<$dataClass>() {"
-    )
+        """
+    override fun onCreateViewHolder(context: Context, parent: ViewGroup, viewType: Int): ${activityClass}VH {
+        return ${activityClass}VH(parent)
+    }
+    
+    override fun onBindViewHolder(holder: ${activityClass}VH, position: Int, item: $dataClass?) {
 
-    if (useViewBinding) {
-        sb.append(
-            """
-    override fun onCreateViewHolder(
-        inflater: LayoutInflater, parent: ViewGroup, viewType: Int
-    ): RecyclerView.ViewHolder {
-        val binding = ${layoutToViewBindName(layoutName)}.inflate(
+    }
+    
+    inner class ${activityClass}VH(
+        parent: ViewGroup,
+        binding: ${layoutToViewBindName(layoutName)} = ${layoutToViewBindName(layoutName)}.inflate(
             LayoutInflater.from(parent.context), parent, false
-        )
-        return ${activityClass}ViewHolder(binding)
-    }
-
-    override fun onBindViewHolder(
-        holder: RecyclerView.ViewHolder, itemPosition: Int, dataPosition: Int
-    ) {
-        super.onBindViewHolder(holder, itemPosition, dataPosition)
-        if (holder is ${activityClass}ViewHolder) {
-            holder.bindData(getItem(itemPosition))
-        }
-    }
-            
-         
-    inner class ${activityClass}ViewHolder(private val binding: ${layoutToViewBindName(layoutName)}) : RecyclerView.ViewHolder(binding.root) {
-        fun bindData(data: $dataClass?) {
-        
-        }
-    }    
+        ),
+    ) : RecyclerView.ViewHolder(binding.root)  
                    
             """
-        )
-
-    } else {
-        sb.append(
-            """
-    override fun onCreateViewHolder(
-        inflater: LayoutInflater,
-        parent: ViewGroup,
-        viewType: Int
-    ): RecyclerView.ViewHolder {
-        return ${activityClass}ViewHolder(inflater.inflate(R.layout.$layoutName, parent, false))
-    }
-
-    override fun onBindViewHolder(
-        holder: RecyclerView.ViewHolder?,
-        itemPosition: Int,
-        dataPosition: Int
-    ) {
-        super.onBindViewHolder(holder, itemPosition, dataPosition)
-        if (holder is ${activityClass}ViewHolder) {
-            holder.bindData(getItem(itemPosition))
-        }
-
-    }
-
-
-    inner class ${activityClass}ViewHolder(private val itemView: View) : RecyclerView.ViewHolder(itemView) {
-        fun bindData(data: $dataClass?) {
-        
-        }
-    }    
-            
-            
-        """
-        )
-    }
-
-
-
-
-
-
+    )
 
     sb.append("}")
     return sb.toString()
 }
 
-fun layoutToViewBindName(layoutName: String): String{
+fun layoutToViewBindName(layoutName: String): String {
     //去掉下划线，每个单词首字母大写
 
-    return layoutName.split("_").joinToString("") { it.replaceFirstChar { it.uppercase() } } + "Binding"
+    return layoutName.split("_")
+        .joinToString("") { it.replaceFirstChar { it.uppercase() } } + "Binding"
 }
 

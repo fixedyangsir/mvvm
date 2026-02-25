@@ -11,7 +11,7 @@ fun RecipeExecutor.customViewRecipe(
     layoutName: String,
     packageName: String,
     type: CustomViewType,
-    useViewBinding: Boolean
+
 ) {
     val (projectData, srcOut, resOut) = moduleData
     val ktOrJavaExt = "kt"
@@ -21,8 +21,8 @@ fun RecipeExecutor.customViewRecipe(
         projectData.applicationPackage,
         activityClass,
         layoutName,
-        packageName,
-        useViewBinding
+        packageName
+
     )
     save(view, srcOut.resolve("${activityClass}View.${ktOrJavaExt}"))
     // 保存xml

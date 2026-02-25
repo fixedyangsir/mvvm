@@ -47,13 +47,13 @@ val mviActivityTemplate
         val packageName = defaultPackageNameParameter
 
 
-        var useDataBinding = booleanParameter {
-            name = "是否使用DataBinding"
-            default = true
-            help = "ture使用dataBinding"
-//            constraints = listOf(Constraint.LAYOUT, Constraint.UNIQUE, Constraint.NONEMPTY)
-//            suggest = { "${activityToLayout(activityClass.value.toLowerCase())}" }
-        }
+//        var useDataBinding = booleanParameter {
+//            name = "是否使用DataBinding"
+//            default = true
+//            help = "ture使用dataBinding"
+////            constraints = listOf(Constraint.LAYOUT, Constraint.UNIQUE, Constraint.NONEMPTY)
+////            suggest = { "${activityToLayout(activityClass.value.toLowerCase())}" }
+//        }
         thumb { File("template_empty_activity.png") }
         widgets(
             EnumWidget(type),
@@ -70,7 +70,6 @@ val mviActivityTemplate
                     activityClass.value,
                     layoutName.value,
                     packageName.value,
-                    useDataBinding.value,
                     type.value == MviTemplateType.BaseMVIActivity)
         }
     }

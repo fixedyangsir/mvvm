@@ -14,8 +14,6 @@ fun adapterXml(): String {
         >
 
       
-
-
 </androidx.constraintlayout.widget.ConstraintLayout>
 """
 
