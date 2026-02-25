@@ -74,7 +74,7 @@ internal class MyProjectManagerListener : ProjectManagerListener {
                 val manifest = moduleData.manifestDir.resolve("AndroidManifest.xml")
 
                 val activityData =
-                    "\n\t\t<activity\n\t\t\tandroid:name=\"${packageName}.${activityClass}Activity\"\n\t\t\tandroid:screenOrientation=\"portrait\"\n\t\t\tandroid:theme=\"@style/AppTheme\"/>\n\t</application>"
+                    "\n\t\t<activity\n\t\t\tandroid:name=\"${packageName}.${activityClass}Activity\"\n\t\t\tandroid:screenOrientation=\"portrait\"\n\t\t\t</application>"
 
                 val xml = manifest.readText()
                 if (!xml.contains("${packageName}.${activityClass}Activity")) {

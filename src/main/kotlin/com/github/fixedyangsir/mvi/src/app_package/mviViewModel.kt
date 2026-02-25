@@ -12,10 +12,10 @@ fun mviViewModel(
 package ${packageName}.viewmodel
 import com.common.base.mvi.BaseMVIViewModel
 import com.common.base.mvi.internal.IIntent
-import com.common.base.mvi.mvi.extension.containers
-import com.common.base.mvi.mvi.internal.Container
-import com.common.base.mvi.mvi.internal.IUIEvent
-import com.common.base.mvi.mvi.internal.IUIState    
+import com.common.base.mvi.extension.containers
+import com.common.base.mvi.internal.Container
+import com.common.base.mvi.internal.IUIEvent
+import com.common.base.mvi.internal.IUIState    
         """
     )
 

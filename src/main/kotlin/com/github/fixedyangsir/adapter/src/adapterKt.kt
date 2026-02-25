@@ -17,14 +17,22 @@ fun adapterKt(
 package $packageName
 import android.content.Context
 import android.view.ViewGroup
+import com.chad.library.adapter4.BaseQuickAdapter
 """
     )
 
     sb.append(MyProjectManagerListener.getDocComment())
-    sb.append("import com.chad.library.adapter4.BaseQuickAdapter")
+
     sb.append("class ${activityClass}Adapter : BaseQuickAdapter<$dataClass, ${activityClass}Adapter.${activityClass}VH>() {")
     sb.append(
         """
+    inner class ${activityClass}VH(
+        parent: ViewGroup,
+        binding: ${layoutToViewBindName(layoutName)} = ${layoutToViewBindName(layoutName)}.inflate(
+            LayoutInflater.from(parent.context), parent, false
+        ),
+    ) : RecyclerView.ViewHolder(binding.root)  
+            
     override fun onCreateViewHolder(context: Context, parent: ViewGroup, viewType: Int): ${activityClass}VH {
         return ${activityClass}VH(parent)
     }
@@ -33,13 +41,6 @@ import android.view.ViewGroup
 
     }
     
-    inner class ${activityClass}VH(
-        parent: ViewGroup,
-        binding: ${layoutToViewBindName(layoutName)} = ${layoutToViewBindName(layoutName)}.inflate(
-            LayoutInflater.from(parent.context), parent, false
-        ),
-    ) : RecyclerView.ViewHolder(binding.root)  
-                   
             """
     )
 

@@ -24,22 +24,10 @@ package ${packageName}
         sb.append("import androidx.fragment.app.viewModels\n")
     }
     sb.append("import ${packageName}.viewmodel.${activityClass}ViewModel\n")
-    sb.append("import ${applicationPackage}.databinding.${typeName}${activityClass}Binding\n")
     sb.append(MyProjectManagerListener.getDocComment())
     sb.append("class ${activityClass}${typeName} : BaseMVI${typeName}<${typeName}${activityClass}Binding>(){")
 
-    if (isActivity){
-        sb.append(
-            """
-              companion object {
-                  fun launch(context: Context) {
-                      context.startActivity(Intent(context, ${activityClass}${typeName}::class.java))
-                  }
-              }   
-                
-            """
-        )
-    }
+
 
 
     sb.append(
@@ -50,10 +38,6 @@ package ${packageName}
             
     override fun initView() {
 
-    }
-    
-    override fun initListener() {
-       
     }
 
     override fun initData() {
@@ -84,7 +68,7 @@ package ${packageName}
     if (isActivity) {
         sb.append(
             """
-            override fun onCreateViewBinding() = ${typeName}${activityClass}Binding.inflate(layoutInflater) 
+            override fun onCreateViewBinding(layoutInflater: LayoutInflater) = ${typeName}${activityClass}Binding.inflate(layoutInflater) 
             
             """
         )
